@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Training: Spot the Phish</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .wrapper { display: flex; gap: 40px; margin-top: 20px; }
+        .browser-window { width: 350px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #ddd; }
+        .url-bar { background: #e8e8e8; padding: 8px 15px; font-size: 13px; color: #555; border-bottom: 1px solid #ccc; display: flex; align-items: center; }
+        .lock-icon { margin-right: 8px; color: #28a745; }
+        .login-content { padding: 30px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; border: none; border-radius: 4px; background: #1877f2; color: white; font-weight: bold; cursor: pointer; }
+        
+        /* The Reveal Styles */
+        #reveal-box { margin-top: 30px; padding: 20px; border-radius: 8px; display: none; width: 740px; text-align: center; font-size: 1.2rem; }
+        .danger { background-color: #ffebee; color: #c62828; border: 2px solid #ef9a9a; }
+        .success { background-color: #e8f5e9; color: #2e7d32; border: 2px solid #a5d6a7; }
+        .highlight { background: yellow; font-weight: bold; padding: 0 4px; color: black; }
+    </style>
+</head>
+<body>
+
+    <h1>Security Test: Which one is the real BBC login?</h1>
+    <p>Look closely at the URL bars. One is a trap.</p>
+
+    <div class="wrapper">
+        <div class="browser-window">
+            <div class="url-bar">
+                <span class="lock-icon">🔒</span> https://www.bbc.com/login
+            </div>
+            <div class="login-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg" width="80" alt="BBC">
+                <input type="text" placeholder="Email or Username">
+                <input type="password" placeholder="Password">
+                <button onclick="checkSite('A')">Sign In</button>
+            </div>
+        </div>
+
+        <div class="browser-window">
+            <div class="url-bar">
+                <span class="lock-icon">🔒</span> https://www.bb<span>c</span>.c<span>0</span>m/login
+            </div>
+            <div class="login-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg" width="80" alt="BBC">
+                <input type="text" placeholder="Email or Username">
+                <input type="password" placeholder="Password">
+                <button onclick="checkSite('B')">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reveal-box"></div>
+
+    <script>
+        function checkSite(choice) {
+            const box = document.getElementById('reveal-box');
+            box.style.display = 'block';
+            
+            if (choice === 'B') {
+                box.className = 'danger';
+                box.innerHTML = "❌ <b>CAUGHT!</b> You just handed your login to a hacker. <br> Look at the URL on the right: It says bbc.c<span class='highlight'>0</span>m (with a zero) instead of .com!";
+            } else {
+                box.className = 'success';
+                box.innerHTML = "✅ <b>SAFE.</b> You spotted the legitimate domain. <br> Always check every single letter in the address bar before typing your password.";
+            }
+        }
+    </script>
+
+</body>
+</html>
